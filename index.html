@@ -172,57 +172,6 @@
   .empty-state.show{display:flex;flex-direction:column;align-items:center;}
   .empty-state svg{width:44px;height:44px;color:var(--cc-text-faint);margin-bottom:var(--space-4);}
 
-  .repost-section{
-    max-width:900px;margin:0 auto;
-    padding:var(--space-12) var(--space-6) var(--space-16);
-  }
-  .repost-section h2{
-    font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);font-weight:800;margin-bottom:var(--space-2);
-  }
-  .repost-section h2 span{color:var(--cc-fire);}
-  .repost-section > p{color:var(--cc-text-muted);margin-bottom:var(--space-6);font-size:0.95rem;}
-  .repost-card{
-    background:var(--cc-surface);
-    border:1px solid var(--cc-divider);
-    border-radius:var(--radius-lg);
-    padding:var(--space-6);
-    position:relative;
-  }
-  .repost-card pre{
-    white-space:pre-wrap;
-    font-family:'Poppins',sans-serif;
-    font-size:0.92rem;
-    line-height:1.75;
-    color:#e8e8e8;
-  }
-  .copy-btn{
-    position:absolute;top:var(--space-4);right:var(--space-4);
-    background:var(--cc-surface-offset);
-    border:1px solid var(--cc-divider);
-    color:var(--cc-white);
-    font-size:0.78rem;font-weight:600;
-    padding:var(--space-2) var(--space-4);
-    border-radius:var(--radius-md);
-    display:flex;align-items:center;gap:var(--space-1);
-    min-height:38px;
-    transition:all 180ms cubic-bezier(0.16,1,0.3,1);
-  }
-  .copy-btn:hover{background:var(--cc-fire);border-color:var(--cc-fire);}
-  .copy-btn svg{width:14px;height:14px;}
-  .cta-strip{
-    margin-top:var(--space-6);
-    background:var(--cc-fire);
-    border-radius:var(--radius-lg);
-    padding:var(--space-6);
-    display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;
-  }
-  .cta-strip p{font-weight:700;font-size:1.05rem;max-width:36ch;}
-  .cta-strip .comment-tag{
-    background:var(--cc-black);color:var(--cc-white);
-    padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);
-    font-weight:800;letter-spacing:0.03em;white-space:nowrap;
-  }
-
   footer{
     border-top:1px solid var(--cc-divider);
     padding:var(--space-6);
@@ -233,7 +182,6 @@
     .hero h1{max-width:100%;}
     .card-footer{flex-direction:column;align-items:stretch;}
     .apply-btn{justify-content:center;}
-    .cta-strip{flex-direction:column;text-align:center;}
   }
 </style>
 </head>
@@ -279,38 +227,6 @@
     <p>Try "All" to see the full Spring 2027 pipeline.</p>
   </div>
 </main>
-
-<section class="repost-section">
-  <h2>Ready to <span>repost</span> for your audience</h2>
-  <p>Copy this caption straight into Instagram, LinkedIn, TikTok, or your newsletter.</p>
-  <div class="repost-card">
-    <button class="copy-btn" id="copyBtn" aria-label="Copy caption to clipboard">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copy caption
-    </button>
-    <pre id="captionText">🔌 THE PLUG — Spring 2027 Pipeline: Pre-Med, Law &amp; Trades
-
-19 verified internships, fellowships &amp; research roles opening now for Spring 2027 — apply links inside 👇
-
-🩺 NIH Medical Research Scholars Program — Bethesda, MD (apps open Sept 1)
-🩺 CNS Advanced Summer Research Fellowship — UT Austin
-⚖️ Skadden Fellowship — Nationwide (deadline Aug 31!)
-⚖️ Litigation Fellow, Spring 2027 — Institute for Justice
-⚖️ Legal Aid Society NYC Spring Internship
-🛠️ UVA Facilities Management Apprenticeship — no experience required
-🛠️ The Master's Apprentice — free 6-week pre-apprenticeship
-+ 12 more across research, law, and the trades
-
-🔗 Full list + direct apply links → Comment PUT ME IN to get the link
-
-#ThePlug #PreMed #LawSchool #SkilledTrades #Fellowship #Apprenticeship #CultureCreators #Spring2027</pre>
-  </div>
-
-  <div class="cta-strip">
-    <p>Want access to The Plug? Comment PUT ME IN to get the link 🔗</p>
-    <span class="comment-tag">PUT ME IN</span>
-  </div>
-</section>
 
 <footer>
   &copy; 2026 Culture Creators — The Plug Job Board. Sourced from official program and careers pages.
@@ -397,22 +313,6 @@ filterBtns.forEach(btn => {
 });
 
 renderCards(opportunities);
-
-document.getElementById('copyBtn').addEventListener('click', () => {
-  const text = document.getElementById('captionText').textContent;
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); } catch(e) {}
-  document.body.removeChild(ta);
-  const btn = document.getElementById('copyBtn');
-  const original = btn.innerHTML;
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copied!';
-  setTimeout(() => { btn.innerHTML = original; }, 2000);
-});
 </script>
 
 </body>
