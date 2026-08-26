@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Plug — Spring 2027 Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cc-black:#000000;
+    --cc-surface:#0d0d0d;
+    --cc-surface-2:#161616;
+    --cc-surface-offset:#1c1c1c;
+    --cc-divider:#2a2a2a;
+    --cc-fire:#e8420a;
+    --cc-fire-hover:#ff5a1f;
+    --cc-white:#ffffff;
+    --cc-text-muted:#a8a8a8;
+    --cc-text-faint:#6f6f6f;
+    --radius-sm:6px;
+    --radius-md:10px;
+    --radius-lg:16px;
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+    --space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+  body{
+    background:var(--cc-black);
+    color:var(--cc-white);
+    font-family:'Poppins',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    min-height:100dvh;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{cursor:pointer;background:none;border:none;font:inherit;color:inherit;}
+  :focus-visible{outline:2px solid var(--cc-fire);outline-offset:3px;border-radius:var(--radius-sm);}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--cc-divider);
+    padding:var(--space-4) var(--space-6);
+  }
+  .header-inner{
+    max-width:1200px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:var(--space-4);flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:var(--space-3);}
+  .brand svg{width:34px;height:34px;flex-shrink:0;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .name{font-weight:800;font-size:clamp(1.05rem,1rem + 0.4vw,1.3rem);letter-spacing:0.02em;}
+  .brand-text .sub{font-weight:500;font-size:0.7rem;color:var(--cc-fire);letter-spacing:0.08em;text-transform:uppercase;}
+  .meta-date{font-size:0.8rem;color:var(--cc-text-muted);}
+
+  .hero{
+    max-width:1200px;margin:0 auto;
+    padding:clamp(var(--space-8),6vw,var(--space-16)) var(--space-6) var(--space-8);
+  }
+  .hero h1{
+    font-weight:800;
+    font-size:clamp(2rem,1.2rem + 3.5vw,3.4rem);
+    line-height:1.05;
+    max-width:16ch;
+  }
+  .hero h1 span{color:var(--cc-fire);}
+  .hero p{
+    margin-top:var(--space-4);
+    color:var(--cc-text-muted);
+    max-width:62ch;
+    font-size:clamp(0.95rem,0.9rem + 0.2vw,1.05rem);
+  }
+  .hero .flag{
+    display:inline-flex;align-items:center;gap:var(--space-2);
+    margin-top:var(--space-5);
+    background:color-mix(in oklab, var(--cc-fire) 16%, transparent);
+    border:1px solid color-mix(in oklab, var(--cc-fire) 45%, transparent);
+    color:#ffb894;
+    font-size:0.82rem;font-weight:600;
+    padding:var(--space-2) var(--space-4);
+    border-radius:var(--radius-full,9999px);
+  }
+
+  .filters{
+    max-width:1200px;margin:0 auto;
+    padding:0 var(--space-6) var(--space-6);
+    display:flex;gap:var(--space-2);flex-wrap:wrap;
+  }
+  .filter-btn{
+    padding:var(--space-2) var(--space-4);
+    border-radius:9999px;
+    border:1px solid var(--cc-divider);
+    background:var(--cc-surface);
+    color:var(--cc-text-muted);
+    font-size:0.82rem;font-weight:500;
+    transition:all 180ms cubic-bezier(0.16,1,0.3,1);
+    min-height:38px;
+  }
+  .filter-btn:hover{border-color:var(--cc-fire);color:var(--cc-white);}
+  .filter-btn.active{
+    background:var(--cc-fire);border-color:var(--cc-fire);color:var(--cc-white);
+  }
+  .count-line{
+    max-width:1200px;margin:0 auto;
+    padding:0 var(--space-6);
+    color:var(--cc-text-faint);font-size:0.85rem;
+    margin-bottom:var(--space-4);
+  }
+  #resultCount{color:var(--cc-fire);font-weight:700;}
+
+  main{max-width:1200px;margin:0 auto;padding:0 var(--space-6) var(--space-16);}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));
+    gap:var(--space-5);
+  }
+  .card{
+    background:var(--cc-surface);
+    border:1px solid var(--cc-divider);
+    border-radius:var(--radius-lg);
+    padding:var(--space-5);
+    display:flex;flex-direction:column;gap:var(--space-3);
+    transition:transform 180ms cubic-bezier(0.16,1,0.3,1), box-shadow 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms;
+    box-shadow:0 1px 2px rgba(0,0,0,0.4);
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:color-mix(in oklab, var(--cc-fire) 50%, var(--cc-divider));
+    box-shadow:0 12px 32px rgba(0,0,0,0.55);
+  }
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2);}
+  .badge{
+    font-size:0.68rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+    padding:var(--space-1) var(--space-3);border-radius:9999px;flex-shrink:0;
+  }
+  .badge.premed{background:color-mix(in oklab, #2f7fd4 22%, transparent);color:#8fc2ff;border:1px solid color-mix(in oklab,#2f7fd4 45%,transparent);}
+  .badge.law{background:color-mix(in oklab, #b06fe0 22%, transparent);color:#dcb8ff;border:1px solid color-mix(in oklab,#b06fe0 45%,transparent);}
+  .badge.trades{background:color-mix(in oklab, #3fae5c 22%, transparent);color:#9fe8b3;border:1px solid color-mix(in oklab,#3fae5c 45%,transparent);}
+  .deadline-flag{font-size:0.68rem;font-weight:700;color:var(--cc-fire);white-space:nowrap;}
+
+  .card h3{font-size:1.02rem;font-weight:700;line-height:1.3;}
+  .card .org{font-size:0.88rem;color:var(--cc-text-muted);font-weight:500;}
+  .card-detail{display:flex;gap:var(--space-2);font-size:0.8rem;color:var(--cc-text-faint);align-items:flex-start;}
+  .card-detail svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;color:var(--cc-fire);}
+  .card-footer{
+    margin-top:auto;padding-top:var(--space-3);
+    border-top:1px solid var(--cc-divider);
+    display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);
+  }
+  .deadline-text{font-size:0.76rem;color:var(--cc-text-muted);}
+  .apply-btn{
+    display:inline-flex;align-items:center;gap:var(--space-1);
+    background:var(--cc-fire);color:var(--cc-white);
+    font-size:0.82rem;font-weight:700;
+    padding:var(--space-2) var(--space-4);
+    border-radius:var(--radius-md);
+    min-height:38px;white-space:nowrap;
+    transition:background 180ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .apply-btn:hover{background:var(--cc-fire-hover);}
+  .apply-btn:active{transform:scale(0.97);}
+
+  .empty-state{
+    display:none;text-align:center;padding:var(--space-16) var(--space-8);color:var(--cc-text-muted);
+  }
+  .empty-state.show{display:flex;flex-direction:column;align-items:center;}
+  .empty-state svg{width:44px;height:44px;color:var(--cc-text-faint);margin-bottom:var(--space-4);}
+
+  .repost-section{
+    max-width:900px;margin:0 auto;
+    padding:var(--space-12) var(--space-6) var(--space-16);
+  }
+  .repost-section h2{
+    font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);font-weight:800;margin-bottom:var(--space-2);
+  }
+  .repost-section h2 span{color:var(--cc-fire);}
+  .repost-section > p{color:var(--cc-text-muted);margin-bottom:var(--space-6);font-size:0.95rem;}
+  .repost-card{
+    background:var(--cc-surface);
+    border:1px solid var(--cc-divider);
+    border-radius:var(--radius-lg);
+    padding:var(--space-6);
+    position:relative;
+  }
+  .repost-card pre{
+    white-space:pre-wrap;
+    font-family:'Poppins',sans-serif;
+    font-size:0.92rem;
+    line-height:1.75;
+    color:#e8e8e8;
+  }
+  .copy-btn{
+    position:absolute;top:var(--space-4);right:var(--space-4);
+    background:var(--cc-surface-offset);
+    border:1px solid var(--cc-divider);
+    color:var(--cc-white);
+    font-size:0.78rem;font-weight:600;
+    padding:var(--space-2) var(--space-4);
+    border-radius:var(--radius-md);
+    display:flex;align-items:center;gap:var(--space-1);
+    min-height:38px;
+    transition:all 180ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .copy-btn:hover{background:var(--cc-fire);border-color:var(--cc-fire);}
+  .copy-btn svg{width:14px;height:14px;}
+  .cta-strip{
+    margin-top:var(--space-6);
+    background:var(--cc-fire);
+    border-radius:var(--radius-lg);
+    padding:var(--space-6);
+    display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;
+  }
+  .cta-strip p{font-weight:700;font-size:1.05rem;max-width:36ch;}
+  .cta-strip .comment-tag{
+    background:var(--cc-black);color:var(--cc-white);
+    padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);
+    font-weight:800;letter-spacing:0.03em;white-space:nowrap;
+  }
+
+  footer{
+    border-top:1px solid var(--cc-divider);
+    padding:var(--space-6);
+    text-align:center;color:var(--cc-text-faint);font-size:0.8rem;
+  }
+
+  @media (max-width:600px){
+    .hero h1{max-width:100%;}
+    .card-footer{flex-direction:column;align-items:stretch;}
+    .apply-btn{justify-content:center;}
+    .cta-strip{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-label="Culture Creators logo">
+        <path d="M20 2 L11 20 H17 L14 38 L29 16 H21 L26 2 Z" fill="#e8420a"/>
+      </svg>
+      <div class="brand-text">
+        <span class="name">THE PLUG</span>
+        <span class="sub">Culture Creators</span>
+      </div>
+    </div>
+    <span class="meta-date">Updated August 26, 2026</span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Spring 2027 <span>Pipeline</span></h1>
+  <p>Internships, fellowships and research roles for Pre-Med, Law and Skilled Trades — click any card to apply directly on the official page. Most cycles open earlier than you'd think.</p>
+  <span class="flag">⚠ Skadden Fellowship deadline is August 31, 2026 — apply now</span>
+</section>
+
+<nav class="filters" id="filters" aria-label="Filter opportunities">
+  <button class="filter-btn active" data-filter="all">All (19)</button>
+  <button class="filter-btn" data-filter="premed">🩺 Pre-Med (5)</button>
+  <button class="filter-btn" data-filter="law">⚖️ Law (8)</button>
+  <button class="filter-btn" data-filter="trades">🛠️ Trades (6)</button>
+  <button class="filter-btn" data-filter="urgent">🔥 Deadline Soon</button>
+  <button class="filter-btn" data-filter="rolling">♾️ Rolling / No Deadline</button>
+</nav>
+
+<p class="count-line">Showing <span id="resultCount">19</span> opportunities</p>
+
+<main>
+  <div class="grid" id="cardGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <h3 style="color:#fff;margin-bottom:8px;">No matches in this filter</h3>
+    <p>Try "All" to see the full Spring 2027 pipeline.</p>
+  </div>
+</main>
+
+<section class="repost-section">
+  <h2>Ready to <span>repost</span> for your audience</h2>
+  <p>Copy this caption straight into Instagram, LinkedIn, TikTok, or your newsletter.</p>
+  <div class="repost-card">
+    <button class="copy-btn" id="copyBtn" aria-label="Copy caption to clipboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy caption
+    </button>
+    <pre id="captionText">🔌 THE PLUG — Spring 2027 Pipeline: Pre-Med, Law &amp; Trades
+
+19 verified internships, fellowships &amp; research roles opening now for Spring 2027 — apply links inside 👇
+
+🩺 NIH Medical Research Scholars Program — Bethesda, MD (apps open Sept 1)
+🩺 CNS Advanced Summer Research Fellowship — UT Austin
+⚖️ Skadden Fellowship — Nationwide (deadline Aug 31!)
+⚖️ Litigation Fellow, Spring 2027 — Institute for Justice
+⚖️ Legal Aid Society NYC Spring Internship
+🛠️ UVA Facilities Management Apprenticeship — no experience required
+🛠️ The Master's Apprentice — free 6-week pre-apprenticeship
++ 12 more across research, law, and the trades
+
+🔗 Full list + direct apply links → Comment PUT ME IN to get the link
+
+#ThePlug #PreMed #LawSchool #SkilledTrades #Fellowship #Apprenticeship #CultureCreators #Spring2027</pre>
+  </div>
+
+  <div class="cta-strip">
+    <p>Want access to The Plug? Comment PUT ME IN to get the link 🔗</p>
+    <span class="comment-tag">PUT ME IN</span>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Culture Creators — The Plug Job Board. Sourced from official program and careers pages.
+</footer>
+
+<script>
+const opportunities = [
+  {cat:"premed", badge:"Pre-Med", name:"NIH Medical Research Scholars Program (MRSP)", org:"National Institutes of Health", loc:"Bethesda, MD", type:"Paid Research Fellowship (10.5–12 mo)", deadline:"App opens Sept 1, 2026 · closes Dec 1, 2026", urgent:false, rolling:false, url:"https://www.cc.nih.gov/training/mrsp"},
+  {cat:"premed", badge:"Pre-Med", name:"CNS Advanced Summer Research Fellowship", org:"UT Austin — Center for Neuroscience", loc:"Austin, TX", type:"Undergrad Research Fellowship", deadline:"Due Feb 19, 2027", urgent:false, rolling:false, url:"https://exl.cns.utexas.edu/events/cns-advanced-deadline"},
+  {cat:"premed", badge:"Pre-Med", name:"Training Programs & Internships", org:"Mayo Clinic", loc:"Rochester, MN / Phoenix, AZ / Jacksonville, FL", type:"10-Week Clinical/Research Internship", deadline:"Posted seasonally (spring & fall)", urgent:false, rolling:true, url:"https://jobs.mayoclinic.org/trainingprogramsandinternships"},
+  {cat:"premed", badge:"Pre-Med", name:"Pre-Med Internship Program", org:"Northwestern Medicine", loc:"Chicago, IL", type:"8-Week Paid Clinical Shadowing", deadline:"Summer cycle — monitor for spring openings", urgent:false, rolling:true, url:"https://www.nm.org/for-medical-professionals/i-am-a-student/northwestern-medicine-pre-med-internship-program"},
+  {cat:"premed", badge:"Pre-Med", name:"Internship Programs (Devices, Biotech, Pharma)", org:"Johnson & Johnson", loc:"Multiple US sites", type:"Fall / Summer / Year-Round Internship", deadline:"Rolling — early-career portal", urgent:false, rolling:true, url:"https://www.careers.jnj.com/en/early-career-programs/internships/"},
+
+  {cat:"law", badge:"Law", name:"Litigation Fellow — Spring 2027", org:"Institute for Justice", loc:"Arlington, VA (HQ)", type:"2-Year Litigation Fellowship", deadline:"Begins Feb/Mar 2027 · rolling review", urgent:false, rolling:true, url:"https://instituteforjustice.applytojob.com/apply/rsbyggRmYw/Litigation-Fellow-Spring-2027"},
+  {cat:"law", badge:"Law", name:"Spring 2027 Legal Internship", org:"The Legal Aid Society (NYC)", loc:"New York, NY", type:"Semester Internship", deadline:"Opens Oct 2, 2026 · closes Dec 28, 2026", urgent:false, rolling:false, url:"https://legalaidnyc.org/internships/"},
+  {cat:"law", badge:"Law", name:"Spring Interns Program", org:"PILI (Public Interest Law Initiative)", loc:"Illinois (multiple placements)", type:"Public Interest Internship", deadline:"Deadline Oct 15, 2026", urgent:false, rolling:false, url:"https://pili.org/apply/"},
+  {cat:"law", badge:"Law", name:"Skadden Fellowship", org:"Skadden Fellowship Foundation", loc:"Nationwide placements", type:"2-Year Public Interest Fellowship", deadline:"Deadline Aug 31, 2026, 11:59pm PT", urgent:true, rolling:false, url:"https://www.skaddenfellowships.org/applicant"},
+  {cat:"law", badge:"Law", name:"Justice Catalyst Fellowship", org:"Justice Catalyst Legal", loc:"Nationwide host orgs", type:"1-Year Legal Fellowship", deadline:"Prospectus Sept 1–30 · full app Oct 19–Dec 1, 2026", urgent:false, rolling:false, url:"https://www.justicecatalyst.org/fellowships/jc-fellowships"},
+  {cat:"law", badge:"Law", name:"Design-Your-Own Fellowship", org:"Equal Justice Works", loc:"Applicant's choice of host org", type:"2-Year Self-Designed Fellowship", deadline:"Deadline Sept 17, 2026", urgent:true, rolling:false, url:"https://www.equaljusticeworks.org/opportunities/design-your-own-fellowship/"},
+  {cat:"law", badge:"Law", name:"Public Interest Fellowships", org:"Yale Law School", loc:"Nationwide", type:"1-Year Fellowship, $60K stipend", deadline:"Typically early September", urgent:true, rolling:false, url:"https://law.yale.edu/student-life/career-development/students/career-pathways/public-interest/public-interest-fellowships"},
+  {cat:"law", badge:"Law", name:"Summer Law Intern Program (SLIP) & Pathways", org:"U.S. Dept. of Justice", loc:"Washington, DC + field offices", type:"Paid Government Internship", deadline:"Rolling — justice.gov/careers", urgent:false, rolling:true, url:"https://www.justice.gov/careers/interns-recent-graduates-and-fellows"},
+
+  {cat:"trades", badge:"Trades", name:"Pre-Apprenticeship, Skilled Trades & Manufacturing", org:"Oakland Community College", loc:"Auburn Hills, MI", type:"5-Week Pre-Apprenticeship", deadline:"Spring cohorts periodic — email coordinator", urgent:false, rolling:true, url:"https://www.oaklandcc.edu/training-programs/preapprenticeship"},
+  {cat:"trades", badge:"Trades", name:"Facilities Management Apprenticeship", org:"University of Virginia", loc:"Charlottesville, VA", type:"Paid Apprenticeship (no experience required)", deadline:"Application window opens Spring 2027", urgent:false, rolling:false, url:"https://apprenticeship.fm.virginia.edu/application.html"},
+  {cat:"trades", badge:"Trades", name:"Pre-Apprenticeship Program", org:"The Master's Apprentice", loc:"Multiple US locations", type:"Free 6-Week Full-Time Training", deadline:"Rolling — regional cohort dates vary", urgent:false, rolling:true, url:"https://themastersapprentice.org/"},
+  {cat:"trades", badge:"Trades", name:"Pre-Apprenticeship Program", org:"Building Pathways (MA)", loc:"Boston, MA", type:"Construction Trades Pre-Apprenticeship", deadline:"Info sessions required before applying", urgent:false, rolling:true, url:"https://buildingpathwaysma.org/pre-apprenticeship-program/"},
+  {cat:"trades", badge:"Trades", name:"Registered Apprenticeship Programs", org:"Florida Dept. of Education", loc:"Statewide, FL", type:"Paid Registered Apprenticeship (Electrician, HVAC, Plumbing, Masonry)", deadline:"Rolling by trade sponsor", urgent:false, rolling:true, url:"https://www.fldoe.org/academics/career-adult-edu/apprenticeship-programs/"},
+  {cat:"trades", badge:"Trades", name:"Quality Pre-Apprenticeship Program", org:"University of Iowa Labor Center", loc:"Iowa City, IA", type:"Skilled Trades Prep Program", deadline:"Rolling — HS seniors & career-changers", urgent:false, rolling:true, url:"https://laborcenter.uiowa.edu/building-iowas-future/quality-pre-apprenticeship-program"}
+];
+
+const grid = document.getElementById('cardGrid');
+const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+const locSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const typeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+
+function renderCards(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    emptyState.classList.add('show');
+    resultCount.textContent = '0';
+    return;
+  }
+  emptyState.classList.remove('show');
+  resultCount.textContent = list.length;
+  list.forEach(op => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="badge ${op.cat}">${op.badge}</span>
+        ${op.urgent ? '<span class="deadline-flag">🔥 Closing Soon</span>' : ''}
+      </div>
+      <h3>${op.name}</h3>
+      <span class="org">${op.org}</span>
+      <div class="card-detail">${locSvg}<span>${op.loc}</span></div>
+      <div class="card-detail">${typeSvg}<span>${op.type}</span></div>
+      <div class="card-footer">
+        <span class="deadline-text">${op.deadline}</span>
+        <a class="apply-btn" href="${op.url}" target="_blank" rel="noopener noreferrer">Apply →</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function applyFilter(filter){
+  let list;
+  if(filter === 'all') list = opportunities;
+  else if(filter === 'urgent') list = opportunities.filter(o => o.urgent);
+  else if(filter === 'rolling') list = opportunities.filter(o => o.rolling);
+  else list = opportunities.filter(o => o.cat === filter);
+  renderCards(list);
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+  });
+});
+
+renderCards(opportunities);
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const text = document.getElementById('captionText').textContent;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  const btn = document.getElementById('copyBtn');
+  const original = btn.innerHTML;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copied!';
+  setTimeout(() => { btn.innerHTML = original; }, 2000);
+});
+</script>
+
+</body>
+</html>
